@@ -1,16 +1,45 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "pyrlyn shared Renovate preset (hosted Mend Renovate app)",
-  "enabledManagers": ["cargo", "github-actions", "npm", "mise"],
+  "enabledManagers": ["cargo", "github-actions", "npm", "mise", "gradle-wrapper"],
   "timezone": "Europe/Kiev",
-  "schedule": ["before 6am on monday"],
-  "prConcurrentLimit": 3,
+  "schedule": ["on monday"],
+  "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
+  "dependencyDashboard": true,
   "automerge": false,
   "platformAutomerge": false,
   "labels": ["dependencies"],
   "semanticCommits": "enabled",
   "semanticCommitType": "chore",
   "minimumReleaseAge": "7 days",
-  "ignorePaths": ["**/node_modules/**", "**/tests/fixtures/**", "**/__fixtures__/**"]
+  "ignorePaths": ["**/node_modules/**", "**/tests/fixtures/**", "**/__fixtures__/**"],
+  "packageRules": [
+    {
+      "description": "Bump the mise-pinned Gradle version together with the Gradle wrapper, so the two cannot drift and get reverted",
+      "groupName": "gradle",
+      "matchManagers": ["mise", "gradle-wrapper"],
+      "matchDepNames": ["gradle", "gradle-wrapper"]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "mise.toml min_version (the mise manager does not update it)",
+      "managerFilePatterns": ["/(^|/)\\.?mise\\.toml$/"],
+      "matchStrings": ["(?:^|\\n)min_version\\s*=\\s*[\"'](?<currentValue>[^\"']+)[\"']"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "jdx/mise",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "hk.pkl package schema URL",
+      "managerFilePatterns": ["/(^|/)hk\\.pkl$/"],
+      "matchStrings": ["package://github\\.com/jdx/hk/releases/download/v(?<currentValue>[^/]+)/"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "jdx/hk",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    }
+  ]
 }
