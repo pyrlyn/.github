@@ -1,3 +1,10 @@
+---
+title: Fuzz testing
+tags:
+  - dot-github
+  - reference
+---
+
 # Fuzz testing
 
 Every parser that reads untrusted or user-edited input gets a fuzz target. pyrlyn uses

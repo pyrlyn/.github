@@ -1,3 +1,10 @@
+---
+title: Renovate
+tags:
+  - dot-github
+  - reference
+---
+
 # Renovate
 
 pyrlyn uses the hosted [Mend Renovate GitHub App](https://github.com/apps/renovate), which is

@@ -1,3 +1,10 @@
+---
+title: Language of repository content
+tags:
+  - dot-github
+  - reference
+---
+
 # Language of repository content
 
 Everything committed to a pyrlyn repository is in English: code, identifiers, comments, docs,

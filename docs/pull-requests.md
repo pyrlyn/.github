@@ -1,3 +1,10 @@
+---
+title: Pull requests
+tags:
+  - dot-github
+  - reference
+---
+
 # Pull requests
 
 ## Opening

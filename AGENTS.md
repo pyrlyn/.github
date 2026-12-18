@@ -19,3 +19,21 @@ The README states that GitHub default community-health files (issue and PR templ
 ## Tests
 
 Markdown and a profile README only. There is no workflow, script, or schema checker. Do not add a test framework.
+
+## Documentation
+
+Docs and specs are kept in Obsidian format. The repository root is the vault (`.obsidian/`);
+notes live in `docs/` and start from `docs/Home.md`.
+
+- Every note starts with YAML frontmatter: `title` and `tags` (the repository name plus the note
+  type: `moc`, `overview`, `architecture`, `module`, `guide`, `reference`, `spec`, `research` or
+  `adr`).
+- Link notes with relative Markdown links (`[text](Other.md#heading)`), not wiki-links: the pages
+  under `docs/` are the organization-wide rules, read on github.com through links from every
+  other pyrlyn repository, where wiki-links do not render.
+  `.obsidian/app.json` sets `useMarkdownLinks` so Obsidian writes them this way.
+- Every new note is linked from `docs/Home.md` or from a note it links to. No orphan notes and no
+  broken wiki-links.
+- `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, the changelog and the plan files stay plain GitHub
+  Markdown.
+- A change that alters behavior a note describes updates that note in the same pull request.

@@ -1,3 +1,10 @@
+---
+title: CI and pyrlyn/ci
+tags:
+  - dot-github
+  - reference
+---
+
 # CI and pyrlyn/ci
 
 Shared CI lives in [pyrlyn/ci](https://github.com/pyrlyn/ci). Its

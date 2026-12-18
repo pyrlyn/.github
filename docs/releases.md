@@ -1,3 +1,10 @@
+---
+title: Releases
+tags:
+  - dot-github
+  - reference
+---
+
 # Releases
 
 pyrlyn binaries are released as a git tag plus a GitHub Release with prebuilt archives, built by

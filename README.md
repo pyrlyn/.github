@@ -27,6 +27,8 @@ Organization-wide profile and development guidelines for the
 | Language of repository content | [docs/languages.md](docs/languages.md) |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the short version.
+[docs/Home.md](docs/Home.md) maps all the documentation; the repository also opens as an Obsidian
+vault.
 
 ## What is deliberately not here
 
