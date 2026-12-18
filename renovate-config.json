@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "pyrlyn shared Renovate preset (hosted Mend Renovate app)",
-  "enabledManagers": ["cargo", "github-actions", "npm", "mise", "gradle-wrapper"],
+  "enabledManagers": ["cargo", "github-actions", "npm", "mise", "gradle-wrapper", "custom.regex"],
   "timezone": "Europe/Kiev",
   "schedule": ["on monday"],
   "prConcurrentLimit": 10,
@@ -36,10 +36,11 @@
       "customType": "regex",
       "description": "hk.pkl package schema URL",
       "managerFilePatterns": ["/(^|/)hk\\.pkl$/"],
-      "matchStrings": ["package://github\\.com/jdx/hk/releases/download/v(?<currentValue>[^/]+)/"],
+      "matchStrings": ["package://github\\.com/jdx/hk/releases/download/v(?<currentValue>[^/]+)/hk@[^/#\\s\"']+"],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "jdx/hk",
-      "extractVersionTemplate": "^v(?<version>.+)$"
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "autoReplaceStringTemplate": "package://github.com/jdx/hk/releases/download/v{{{newValue}}}/hk@{{{newValue}}}"
     }
   ]
 }
