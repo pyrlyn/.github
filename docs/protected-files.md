@@ -1,3 +1,10 @@
+---
+title: Protected files (stop list)
+tags:
+  - dot-github
+  - reference
+---
+
 # Protected files (stop list)
 
 Some files are owned by the docs sync or by the maintainers. Other work, CI migrations

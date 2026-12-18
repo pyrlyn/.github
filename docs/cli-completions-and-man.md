@@ -1,3 +1,10 @@
+---
+title: Man pages and shell completions
+tags:
+  - dot-github
+  - reference
+---
+
 # Man pages and shell completions
 
 Every pyrlyn CLI ships reference documentation and completions for all of its commands and

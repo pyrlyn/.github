@@ -1,3 +1,10 @@
+---
+title: AI-assisted code
+tags:
+  - dot-github
+  - reference
+---
+
 # AI-assisted code
 
 If code in a pull request was written with AI assistance, the PR description must say so. This

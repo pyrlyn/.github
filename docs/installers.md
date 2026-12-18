@@ -1,3 +1,10 @@
+---
+title: Install, update and uninstall
+tags:
+  - dot-github
+  - reference
+---
+
 # Install, update and uninstall
 
 Required behavior for pyrlyn install scripts and for tools that install programs. The same

@@ -1,3 +1,10 @@
+---
+title: Commits
+tags:
+  - dot-github
+  - reference
+---
+
 # Commits
 
 ## Message format

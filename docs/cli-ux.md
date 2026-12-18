@@ -1,3 +1,10 @@
+---
+title: CLI output
+tags:
+  - dot-github
+  - reference
+---
+
 # CLI output
 
 Rules for what pyrlyn command-line tools print for people.
