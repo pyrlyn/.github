@@ -6,7 +6,9 @@
   "schedule": ["on monday"],
   "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "automerge": false,
   "platformAutomerge": false,
   "labels": ["dependencies"],
