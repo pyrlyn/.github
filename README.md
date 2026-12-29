@@ -1,4 +1,4 @@
-# pyrlyn/.github
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" width="32" height="32" align="absmiddle" alt=""></picture> pyrlyn/.github</h1>
 
 Organization-wide profile and development guidelines for the
 [pyrlyn](https://github.com/pyrlyn) repositories (the token CLI, the package manager, the coding agent, runa, infra and the rest).
