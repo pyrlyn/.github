@@ -24,11 +24,14 @@ Working on a change:
 - [Pull requests](pull-requests.md) - opening, review, merging, branches and worktrees.
 - [AI-assisted code](ai-assisted-code.md) - when a pull request must disclose it.
 - [Markdown filenames](markdown-filenames.md) - lowercase documentation names and tooling exceptions.
+- [Markdown documentation and Obsidian vaults](markdown-vault.md) - vault rules and links.
+- [Verification and acceptance](verification.md) - evidence for tests and performance claims.
 - [Protected files (stop list)](protected-files.md) - files other work must not edit.
 - [Language of repository content](languages.md) - everything committed is in English.
 
 CI, dependencies and releases:
 
+- [Toolchains and dependencies](toolchains.md) - repository-pinned tools and tasks.
 - [CI and pyrlyn/ci](ci-and-infra.md) - reusable workflows, pinning, concurrency, secrets,
   permissions.
 - [Renovate](renovate.md) - the shared preset and how a repository opts in.
@@ -41,6 +44,10 @@ Command-line tools:
 - [Man pages and shell completions](cli-completions-and-man.md) - what every CLI ships.
 - [Install, update and uninstall](installers.md) - required installer behavior.
 - [Localization](i18n.md) - gettext catalogs and the fallback rules.
+
+## Optional engineering profiles
+
+- [Reusable engineering profiles](profiles/index.md) - language and CI rules, only where relevant.
 
 ## Root files
 
