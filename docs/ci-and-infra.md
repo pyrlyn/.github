@@ -56,6 +56,14 @@ action or reusable workflow not pinned to a full commit SHA), `lint.yml`, and `s
 - Release glue that dist calls, e.g. The package manager's `tap.yml`.
 - The files on the [stop list](protected-files.md), which migration work does not touch.
 
+## Generated workflows
+
+Where a repository generates workflow YAML from CUE, the CUE definitions are the authoritative
+source. Edit CUE, regenerate the checked-in YAML and run the repository's parity checks;
+never edit only the generated files. Keep the actual generator, commands and paths documented
+locally. A repository with no generated workflows does not need a fictional CUE entrypoint.
+See the [CUE-generated CI profile](profiles/ci-cue.md).
+
 ## Pinning
 
 Reference reusable workflows and actions by full commit SHA, with a comment naming the ref:

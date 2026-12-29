@@ -12,7 +12,10 @@ The organization repository for [pyrlyn](https://github.com/pyrlyn). This checko
 | `docs/` | Rules every pyrlyn repository follows: commits, pull requests, AI-assisted code, protected files, CI, releases, fuzzing, CLI UX, completions and man pages, installers, i18n, languages |
 | `CONTRIBUTING.md` | Short version of `docs/` |
 
-A repository's own `AGENTS.md`, `CONTRIBUTING.md`, or docs may add to these. Where they disagree, the more specific document wins.
+A repository's own `AGENTS.md`, `CONTRIBUTING.md`, or docs may add more-specific or stricter rules.
+Read the [organization policy index](docs/Home.md) and only the relevant
+[engineering profiles](docs/profiles/index.md). Project-specific instructions do not silently waive
+mandatory organization safety or owner-approval rules. Clarify conflicts with the maintainer.
 
 The README states that GitHub default community-health files (issue and PR templates, `workflow-templates/`) are not in this repo yet, and that `dependabot.yml` is never read from an org `.github` repo.
 
