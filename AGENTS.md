@@ -22,6 +22,10 @@ Markdown and a profile README only. There is no workflow, script, or schema chec
 
 ## Documentation
 
+Follow the [organization-wide Markdown filename rule](docs/markdown-filenames.md): lowercase
+Markdown documentation filenames; preserve only filenames whose exact spelling is required by a
+consumer, such as `AGENTS.md`. Keep existing names and references consistent until migrated.
+
 Docs and specs are kept in Obsidian format. The repository root is the vault (`.obsidian/`);
 notes live in `docs/` and start from `docs/Home.md`.
 
