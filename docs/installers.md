@@ -11,6 +11,26 @@ Required behavior for pyrlyn install scripts and for tools that install programs
 rules apply to the tool's own installer (`install.sh`, `install.ps1`) and to anything it
 installs for the user.
 
+## Discovery and user-scoped installation
+
+Install standalone CLI tools in a documented, stable user-scoped location appropriate to the
+platform. The exact directory may differ by operating system; no single cross-platform path
+is required. Do not require administrator privileges or modify the machine-wide PATH for a
+normal user install.
+
+- Put the executable's containing directory on the current user's PATH when an interactive or
+  one-line installer promises a ready-to-use CLI. Make the change idempotent and preserve
+  existing entries and their semantics. Update the current shell's PATH when that is possible
+  without changing unrelated settings, or tell the user to open a new terminal.
+- Document how to locate the executable through the host shell (`command -v`, `Get-Command`)
+  and the exact fallback install path. Keep install locations and ownership detectable for
+  later update and uninstall, even if the PATH entry was removed.
+- Distinguish script-owned installations from executables managed by Homebrew, mise, or other
+  package managers. Do not overwrite or remove another installation merely because its name
+  matches. Never remove a shared parent directory or user data while uninstalling.
+- A download-and-run installer must verify the actual platform and release artifact before
+  replacing a binary, and must not modify PATH or the installed program on verification failure.
+
 ## Install
 
 - Not installed: install it.
