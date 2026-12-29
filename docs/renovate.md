@@ -30,5 +30,8 @@ Gradle pinned in `mise.toml` is grouped with the Gradle wrapper so the two stay 
 `min_version` in `mise.toml` / `.mise.toml` and the package URL in `hk.pkl` are updated
 through regex custom managers (the mise manager does not see them).
 
+See [Synchronizing mise versions](renovate-mise.md) for how Renovate keeps mise versions
+in step across configuration, CUE and workflows.
+
 Hosted Renovate cannot refresh `mise.lock` (it needs an unsafe execution only self-hosted
 setups may allow); it still bumps the versions in `mise.toml`.
