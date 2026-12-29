@@ -23,6 +23,7 @@ Working on a change:
 - [Commits](commits.md) - message format and history.
 - [Pull requests](pull-requests.md) - opening, review, merging, branches and worktrees.
 - [AI-assisted code](ai-assisted-code.md) - when a pull request must disclose it.
+- [Markdown filenames](markdown-filenames.md) - lowercase documentation names and tooling exceptions.
 - [Protected files (stop list)](protected-files.md) - files other work must not edit.
 - [Language of repository content](languages.md) - everything committed is in English.
 

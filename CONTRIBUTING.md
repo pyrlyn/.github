@@ -4,6 +4,8 @@ The short version of [docs/](docs/). Each repository's own `CONTRIBUTING.md` cov
 build and test it.
 
 - Write everything in English ([languages](docs/languages.md)).
+- Use lowercase Markdown documentation filenames; keep exact tool-required names such as
+  `AGENTS.md` ([Markdown filenames](docs/markdown-filenames.md)).
 - Commits follow Conventional Commits, one logical change each, lines of at most 100
   characters, no `Co-Authored-By` trailers ([commits](docs/commits.md)).
 - Open a pull request from a branch of the repository; never push to `main` directly. Keep it
