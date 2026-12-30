@@ -7,12 +7,14 @@ tags:
 
 # Protected files (stop list)
 
-Some files are owned by the docs sync or by the maintainers. Other work, CI migrations
+Some files are owned by the maintainers. Other work, CI migrations
 included, must not edit them, even when a change there looks like the obvious fix. Report the
 needed change to the owner instead.
 
-- `.github/workflows/sync-docs.yml` - owned by the docs sync. Publishes the repository's
-  `docs/` to pyrlyn/landing with the `SITE_DEPLOY_KEY` deploy key.
+- Any remaining legacy `.github/workflows/sync-docs.yml` caller is owner-managed. Do not add or
+  reactivate it; retiring it and its generated source is a separate owner-reviewed pull request.
+  Preserve legitimate project website publication workflows. See
+  [product documentation publication](ci-and-infra.md#product-documentation-publication).
 - `.github/dependabot.yml` - owned by the maintainers: update schedule, groups, cooldowns and
   ignores.
 - `.github/workflows/dependabot.yml`, the Dependabot auto-merge caller - owned by the

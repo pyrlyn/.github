@@ -15,5 +15,8 @@ build and test it.
   are exempt ([AI-assisted code](docs/ai-assisted-code.md)).
 - Pull requests are squash-merged once CI is green; release version-bump PRs are the one
   exception ([merging](docs/pull-requests.md#merging)).
-- Do not edit the files on the [stop list](docs/protected-files.md) (`sync-docs.yml`,
-  `dependabot.yml`, Dependabot auto-merge) as part of other work.
+- Keep product docs in their source repository and publish through its own website workflow.
+  Do not copy product documentation or create automatic documentation sync PRs in Landing
+  ([documentation publication](docs/ci-and-infra.md#product-documentation-publication)).
+- Do not edit the files on the [stop list](docs/protected-files.md) (including any remaining legacy
+  sync caller and Dependabot configuration) as part of other work.

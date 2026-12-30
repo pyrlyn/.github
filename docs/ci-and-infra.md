@@ -30,7 +30,7 @@ The main reusable workflows (`on: workflow_call`, under `.github/workflows/`; th
 - `release-plz.yml` - release PR; on its merge, verify and dispatch the release workflow.
 - `release.yml` - manual release for repositories not built with cargo-dist.
 - `bump.yml` - verify, then run the repository's release script (bump + dispatch).
-- `sync-docs.yml` - publish `docs/` to pyrlyn/landing.
+- `website.yml` - build and publish the project repository's own static documentation site.
 - `dependabot-automerge.yml` - merge allowed Dependabot updates after green CI.
 - `revert-on-failure.yml` - revert a failed push to the default branch.
 
@@ -42,6 +42,18 @@ Composite actions (`.github/actions/`) include `gate`, `cancel-run`, `changes`, 
 pyrlyn/ci's own triggered workflows check pyrlyn/ci itself: `action-pins.yml` (fails on any external
 action or reusable workflow not pinned to a full commit SHA), `lint.yml`, and `self-test.yml`
 (runs the reusable workflows against a fixture crate before any caller pins a change).
+
+## Product documentation publication
+
+The product repository is the authoritative source of its documentation. Publish it through the
+project's configured website workflow and link to that documentation from pyrlyn/landing.
+Keep product pages and landing-specific content in Landing; do not copy product documentation
+into it.
+
+Do not add, reactivate or use legacy documentation sync workflows that push documentation into
+Landing or automatically open documentation pull requests there. Retire any remaining legacy
+callers and their generated source through separate owner-reviewed changes; preserve legitimate
+project website publication workflows (see [Protected files](protected-files.md)).
 
 ## What stays in each repository
 
@@ -112,8 +124,8 @@ concurrency:
   repository secret with the same name silently overrides the organization one, so a leftover
   copy has to be rotated on its own and drifts from the shared token.
 - Pass secrets to reusable workflows explicitly in `secrets:`, not with `secrets: inherit`.
-- Secrets that are per repository by nature (e.g. `SITE_DEPLOY_KEY`, the private half of a
-  deploy key on pyrlyn/landing) stay repository secrets.
+- Secrets that are per repository by nature, such as a deployment key for a specific website,
+  stay repository secrets.
 
 ## Permissions
 
