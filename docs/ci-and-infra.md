@@ -9,39 +9,34 @@ tags:
 
 Shared CI lives in [pyrlyn/ci](https://github.com/pyrlyn/ci). Its
 [README](https://github.com/pyrlyn/ci#readme) and
-[docs/reusable-workflows.md](https://github.com/pyrlyn/ci/blob/main/docs/reusable-workflows.md)
-are the reference for inputs, secrets and permissions; this page is the standard a repository
-follows when it moves its CI there.
+[usage guide](https://github.com/pyrlyn/ci/blob/main/docs/Usage.md) are the reference for setup,
+inputs, secrets and permissions; this page is the standard a repository follows when it moves its
+CI there.
 
 ## What lives in pyrlyn/ci
 
-The main reusable workflows (`on: workflow_call`, under `.github/workflows/`; the
-[pyrlyn/ci README](https://github.com/pyrlyn/ci#readme) lists all of them):
+The main part is a CUE module that a repository builds its own workflows from:
 
-- `ci.yml` - single, config-driven entrypoint (`.github/infra.yml` in the caller; the file keeps
-  the pre-rename name and has nothing to do with the pyrlyn/infra server repository): Rust CI,
-  scans, SonarCloud, lint and repository-specific jobs behind a `gate`.
-- `pipeline.yml` - `ci-rust.yml` + CodeQL + Semgrep + Snyk in parallel behind a `gate`.
-- `ci-rust.yml` - fmt, clippy, check, tests on a shared four-target matrix, optional MSRV.
-  macOS is arm64 (Apple Silicon, `aarch64-apple-darwin`) only; Intel Macs are unsupported.
-- `ci-dotnet.yml`, `changes.yml` - .NET tests and changed-file classification by ecosystem.
-- `lint.yml` - actionlint (+ shellcheck) on the caller's workflows.
-- `codeql.yml`, `semgrep.yml`, `snyk.yml`, `sonarcloud.yml` - scans.
-- `release-plz.yml` - release PR; on its merge, verify and dispatch the release workflow.
-- `release.yml` - manual release for repositories not built with cargo-dist.
-- `bump.yml` - verify, then run the repository's release script (bump + dispatch).
-- `website.yml` - build and publish the project repository's own static documentation site.
-- `dependabot-automerge.yml` - merge allowed Dependabot updates after green CI.
-- `revert-on-failure.yml` - revert a failed push to the default branch.
+- `steps/`: the pins of all shared actions and the checkout, cache and mise steps.
+- `pipeline/`: triggers, concurrency, the `/ci` comment and the result of a manual run.
+- `templates/gen.sh`: the generator that a repository copies to `ci/cue/gen.sh`.
 
-Composite actions (`.github/actions/`) include `gate`, `cancel-run`, `changes`, `config`,
-`macos-sign`, `revert-on-failure`, `setup-rust`, `setup-xcode`, `notify-release-failure` and
-`warnings-to-issues`; see
-[`.github/actions/`](https://github.com/pyrlyn/ci/tree/main/.github/actions) for the rest.
+The jobs themselves (format, lint, tests, scans, release builds) are defined in each repository's
+`ci/cue`. There is no shared Rust, scan or release workflow. macOS is arm64 (Apple Silicon,
+`aarch64-apple-darwin`) only; Intel Macs are unsupported.
 
-pyrlyn/ci's own triggered workflows check pyrlyn/ci itself: `action-pins.yml` (fails on any external
-action or reusable workflow not pinned to a full commit SHA), `lint.yml`, and `self-test.yml`
-(runs the reusable workflows against a fixture crate before any caller pins a change).
+Reusable workflows (`on: workflow_call`, under `.github/workflows/`):
+
+- `ci-command.yml` - starts a repository's CI from a `/ci` or `run ci` comment.
+- `ci-report.yml` - copies the result of such a run to the commit.
+- `website.yml` - builds and publishes the project repository's own static documentation site.
+- `website-preview.yml` - previews that site for a pull request.
+- `cloudflare-static.yml` - deploys a static site to Cloudflare.
+
+There is one composite action, `.github/actions/stop-run`: it cancels a run from a failed job.
+
+`ci.yml`, `ci-comment.yml` and `publish.yml` belong to pyrlyn/ci itself: its own checks, its own
+`/ci` comment and the publication of the CUE module.
 
 ## Product documentation publication
 
@@ -57,15 +52,12 @@ project website publication workflows (see [Protected files](protected-files.md)
 
 ## What stays in each repository
 
-- Thin caller workflows: triggers, `concurrency`, job `permissions`, explicit `secrets:` and a
-  `uses:` of the pyrlyn/ci workflow. No build logic in the caller.
-- `.github/infra.yml` for `ci.yml` settings, where the repository uses it.
-- `.github/dependabot.yml` (GitHub reads it only from the repository itself).
-- Repository-specific jobs, e.g. The token CLI's webui/wasm and plugin-version checks.
-- cargo-dist's generated `release.yml` in repositories built with dist (the token CLI, the package manager, runa):
-  dist regenerates it and fails `dist plan` on a hand-edited copy. The coding agent's `release.yml` is
-  hand-written ([releases](releases.md)).
-- Release glue that dist calls, e.g. The package manager's `tap.yml`.
+- `ci/cue`: the definitions of its workflows, and the workflow YAML generated from them
+  ([Generated workflows](#generated-workflows)).
+- The callers of the reusable workflows above: triggers, `concurrency`, job `permissions`,
+  secrets and a `uses:` of the pyrlyn/ci workflow.
+- Its release workflow, where it has one ([releases](releases.md)).
+- `.github/dependabot.yml`, where it has one (GitHub reads it only from the repository itself).
 - The files on the [stop list](protected-files.md), which migration work does not touch.
 
 ## Generated workflows
@@ -81,11 +73,15 @@ See the [CUE-generated CI profile](profiles/ci-cue.md).
 Reference reusable workflows and actions by full commit SHA, with a comment naming the ref:
 
 ```yaml
-uses: pyrlyn/ci/.github/workflows/ci.yml@<40-char sha> # main 2026-09-27
+uses: pyrlyn/ci/.github/workflows/website.yml@<40-char sha> # main 2026-12-31
 ```
 
-Dependabot (`package-ecosystem: github-actions`) moves SHA pins of reusable workflows like
-action pins, by pull request. Never reference `@main` or a tag.
+Never reference `@main` or a tag. How a pin moves depends on where it is:
+
+- In a generated workflow the action pins come from pyrlyn/ci. `ci/cue/revision` holds the commit
+  in use; `bash ci/cue/gen.sh update` takes the newest one and writes the YAML again. Commit both
+  in a pull request. Never edit a pin in the generated YAML.
+- In a hand-written workflow [Renovate](renovate.md) moves the pin by pull request.
 
 ## Concurrency
 
@@ -97,38 +93,29 @@ concurrency:
   cancel-in-progress: true # CI, lint, scans
 ```
 
-- CI, lint and scan workflows cancel older runs (`cancel-in-progress: true`). pyrlyn/ci's
-  own `action-pins.yml`, `lint.yml` and `self-test.yml` use exactly the block above.
-- Callers whose `main` runs feed `revert-on-failure` keep every push's run on `main` and
-  cancel only on pull requests, so the revert hits the push that failed. pyrlyn/ci documents this
-  variant and the consumers' `pipeline.yml` callers use it:
-
-  ```yaml
-  concurrency:
-    group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-  ```
-
-- Bump, release-plz and release workflows never cancel mid-run (`cancel-in-progress: false`):
-  they push a version commit or dispatch publishing, and a half-cancelled run can leave a
-  version with no release. A newer run waits instead.
+- CI, lint and scan workflows cancel older runs (`cancel-in-progress: true`).
+  Generated workflows take the group from `pipeline.#Concurrency` in pyrlyn/ci.
+- A repository that wants a result for every push to `main` cancels only the other runs:
+  `cancel-in-progress: ${{ github.event_name != 'push' }}`.
+- Release workflows never cancel mid-run (`cancel-in-progress: false`): a half-cancelled run can
+  leave a tag or a version with no release. A newer run waits instead.
 - Put `concurrency` in the thin caller only. A reusable workflow sees the caller's `github`
   context, so a group built there from `github.workflow` collides with the caller's own group.
 
 ## Secrets
 
 - Secrets shared by several repositories are organization secrets, not per-repository copies.
-  Today `RELEASE_PLZ_TOKEN` and `CARGO_REGISTRY_TOKEN` are organization secrets available to
-  all repositories.
 - After a repository moves to an organization secret, delete its repository-level copy. A
   repository secret with the same name silently overrides the organization one, so a leftover
   copy has to be rotated on its own and drifts from the shared token.
-- Pass secrets to reusable workflows explicitly in `secrets:`, not with `secrets: inherit`.
+- Pass secrets to reusable workflows explicitly in `secrets:`. The one exception is `website.yml`:
+  the [pyrlyn/ci README](https://github.com/pyrlyn/ci#project-websites) requires
+  `secrets: inherit` for it.
 - Secrets that are per repository by nature, such as a deployment key for a specific website,
   stay repository secrets.
 
 ## Permissions
 
 Workflows start from `permissions: contents: read` at the top. Each calling job grants what
-the called workflow needs (see pyrlyn/ci's table), including `actions: write` for `cancel-run`:
-GitHub refuses to start a nested job that asks for more than its caller grants.
+the called workflow needs (see the pyrlyn/ci README), and a job that uses `stop-run` grants
+`actions: write`. GitHub refuses to start a nested job that asks for more than its caller grants.

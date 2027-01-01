@@ -35,7 +35,7 @@ CI, dependencies and releases:
 - [CI and pyrlyn/ci](ci-and-infra.md) - reusable workflows, pinning, concurrency, secrets,
   permissions.
 - [Renovate](renovate.md) - the shared preset and how a repository opts in.
-- [Releases](releases.md) - release-plz flow, bump workflow, version semantics, Homebrew tap.
+- [Releases](releases.md) - release workflows, version semantics, Homebrew tap.
 - [Fuzz testing](testing-fuzz.md) - cargo-fuzz layout, toolchain, targets, CI.
 
 Command-line tools:
