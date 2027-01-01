@@ -7,74 +7,53 @@ tags:
 
 # Releases
 
-pyrlyn binaries are released as a git tag plus a GitHub Release with prebuilt archives, built by
-[cargo-dist](https://github.com/axodotdev/cargo-dist)'s generated `release.yml` (the token CLI, the package manager,
-runa) or a hand-written `release.yml` (the coding agent). The release flow does not publish the binaries to
-crates.io: `release-plz.toml` sets `publish = false`.
+A pyrlyn binary is released as a git tag plus a GitHub Release with prebuilt archives. Each
+repository has its own `release.yml`; pyrlyn/ci has no shared release workflow. The table was
+checked against the repositories on 2027-01-01.
+
+| Repository | Inputs of `release.yml` | What a real run leaves |
+| --- | --- | --- |
+| [rtok](https://github.com/pyrlyn/rtok) | version level, stable or prerelease, prerelease name, dry run | A draft Release and a pull request with the version commit |
+| [ketch](https://github.com/pyrlyn/ketch) | dry run | A draft prerelease |
+| [zbmk](https://github.com/pyrlyn/zbmk) | dry run | A draft Release |
+| [cargo-slim](https://github.com/pyrlyn/cargo-slim) | version level, publish | A published Release |
+| [rust-crates](https://github.com/pyrlyn/rust-crates) | tag of one crate | The crate on crates.io and its published Release |
+
+The `release.yml` of rust-crates needs the tag and the draft that its `bump.yml` creates, and that
+calls a shared workflow which pyrlyn/ci no longer has. Other repositories have a `release.yml` of
+their own too; read it there.
+
+[cox](https://github.com/pyrlyn/cox) and [runa](https://github.com/pyrlyn/runa) have no release
+workflow at the moment. runa still has a `scripts/release.sh` that starts a `bump.yml`, which does
+not exist in the repository any more.
 
 ## Principles
 
-- A tag exists only if the release exists. In the token CLI, the package manager and the coding agent the release workflow creates
-  the tag when it publishes the Release, after every target has built, so a failed build leaves
-  `main` untagged, and release-plz does not create the Release (`git_release_enable = false`).
-  runa is the exception so far: its release script pushes the tag, and the tag push starts
-  dist.
-- The version lives in `Cargo.toml` and is changed only by the release tooling (the release-plz
-  PR or the repository's release script), never by hand in an ordinary commit.
-- What ships is what was tested: the release is verified on the release commit before it is
-  built.
+- A release is started by hand (`workflow_dispatch`). In rtok, ketch, zbmk and cargo-slim the run
+  is a dry run unless the person who starts it says otherwise.
+- What ships is what was tested: the workflow checks the built program on each target before it
+  packages it.
+- No release without all targets: these four create the Release after every target has built, so a
+  failed build leaves no tag and no Release.
+- A draft is published by hand after review. Publishing it creates the tag in ketch, zbmk and for a
+  stable rtok release; a prerelease of rtok is tagged by the run.
 - Release workflows never cancel mid-run ([concurrency](ci-and-infra.md#concurrency)).
-
-## release-plz flow
-
-1. On every push to `main`, release-plz keeps one release pull request open with the next
-   version and the `CHANGELOG.md` entry (git-cliff config in `cliff.toml` where present).
-2. Merging that PR is the release. The merge commit is recognised by its subject, which must
-   match `pr_name` in `release-plz.toml` (`release: v{{ version }}` in the token CLI,
-   `chore: release v{{ version }}` in the package manager).
-3. The merge runs the verify command on the merge commit, then dispatches the release workflow
-   with `tag=v<version>`.
-
-The token CLI and the coding agent call pyrlyn/ci's `release-plz.yml`; the package manager still has a local copy. It needs
-`RELEASE_PLZ_TOKEN` (organization secret, fine-grained PAT with contents and pull requests
-write): a release PR opened with `GITHUB_TOKEN` would run no CI.
-
-## Bump workflow
-
-`Bump and release` (`bump.yml`, `workflow_dispatch`) is the one-click alternative in the token CLI,
-The package manager, the coding agent and runa; each calls pyrlyn/ci's `bump.yml`. It takes a `level` input (`patch`,
-`minor`, `major`, default `patch`) and runs the repository's release script
-(`tools/release.sh` in the token CLI, `scripts/release.sh` in the package manager, the coding agent and runa):
-
-- The version in `Cargo.toml` is released as it stands if it has no tag yet. It is raised by
-  `level` only when that version is already tagged.
-- In the token CLI and the package manager the script lands one version commit on `main` (only `Cargo.toml`,
-  `Cargo.lock` and `CHANGELOG.md`) and dispatches the release workflow; runa's pushes the
-  commit and the tag. Nobody types a version number.
-- `--dry-run` prints the version that would be released and changes nothing. The token CLI's and
-  The package manager's workflows deliberately have no dry-run input (a green run must mean a release), so
-  the preview is local only.
 
 ## Version bump semantics
 
-Versions follow SemVer and are derived from Conventional Commits since the last tag:
-`fix:` raises the patch, `feat:` the minor, a breaking change (`!` or `BREAKING CHANGE:`) the
-major. Below 1.0, release-plz by default sends `feat:` to the patch; the package manager overrides that with
-`features_always_increment_minor = true`. Choose commit types accordingly
-([commits](commits.md)).
+Versions follow SemVer: a fix raises the patch, a feature the minor, a breaking change the major.
+Choose commit types accordingly ([commits](commits.md)): `fix:`, `feat:`, and `!` or
+`BREAKING CHANGE:`. In rtok and cargo-slim the person who starts the release picks the level. In
+ketch and zbmk the version is the one in the source, raised before by a pull request; a real run
+stops if it is already tagged.
 
 ## Homebrew tap
 
 Formulae and casks live in [pyrlyn/homebrew-tap](https://github.com/pyrlyn/homebrew-tap). A
-release is complete only when the tap points at it:
+release is complete only when the tap points at it. The release workflows of rtok and ketch do not
+update the tap:
 
-- The package manager and the coding agent regenerate their cask (`Casks/<name>.rb`: version and the macOS arm64 checksum)
-  after the Release is published, check it with `brew style`, smoke-test it, and push it to the
-  tap. This needs a `HOMEBREW_TAP_TOKEN` that can push to pyrlyn/homebrew-tap; without it the
-  job fails instead of silently leaving the tap behind. Repair a failed tap update without a
-  new release: re-run the tap job from the release run (the package manager) or run
-  `gh workflow run release.yml -f force=true` (the coding agent).
-- The token CLI's dist build attaches `the token CLI.rb` to the Release but does not push to the tap. The tap's
-  own `sync-rtok.yml` downloads it and opens a pull request there; merging it publishes.
-- runa's dist config names the shared `pyrlyn/homebrew-tap` and keeps the Homebrew publish job
-  off until runa's formula is wired into that tap.
+- `Formula/rtok.rb`: run `python3 scripts/sync-rtok.py --apply` in the tap after the Release is
+  published. It checks the archives against `SHA256SUMS` and updates the formula; the change goes
+  through a pull request in the tap.
+- `Casks/ketch.rb` is maintained by hand.
