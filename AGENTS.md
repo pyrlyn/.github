@@ -19,6 +19,21 @@ mandatory organization safety or owner-approval rules. Clarify conflicts with th
 
 The README states that GitHub default community-health files (issue and PR templates, `workflow-templates/`) are not in this repo yet, and that `dependabot.yml` is never read from an org `.github` repo.
 
+## Mandatory architecture and reuse
+
+Decompose code into cohesive responsibilities and appropriate packages or modules. Keep
+third-party runtime implementations behind adapters with project-owned public contracts and
+types; avoid god modules and duplicate behavior. Keep abstractions proportionate.
+
+Before creating reusable code, search authorized implementations across the owner's personal
+repositories and all accessible owned organizations, then evaluate suitable external options.
+Reuse a compatible canonical implementation; if none is suitable and the scope is clear,
+implement a new module and extract reusable behavior when appropriate. Ask the owner when
+a material choice or approval is uncertain. Test the boundaries and record material decisions.
+
+Follow the full [architecture boundaries and reuse](docs/architecture-boundaries.md) rule
+for every project.
+
 ## Tests
 
 Markdown and a profile README only. There is no workflow, script, or schema checker. Do not add a test framework.
