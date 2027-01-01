@@ -8,6 +8,9 @@ build and test it.
   `AGENTS.md` ([Markdown filenames](docs/markdown-filenames.md)).
 - Commits follow Conventional Commits, one logical change each, lines of at most 100
   characters, no `Co-Authored-By` trailers ([commits](docs/commits.md)).
+- Follow the mandatory [architecture and reuse rules](docs/architecture-boundaries.md): search
+  reusable implementations before creating new ones, separate responsibilities and keep
+  third-party runtimes behind owned contracts. Verify changed boundaries and avoid duplicate code.
 - Open a pull request from a branch of the repository; never push to `main` directly. Keep it
   small and focused, and say what changed and why ([pull requests](docs/pull-requests.md)).
 - If code in a pull request was written with AI assistance, the PR description must say so.

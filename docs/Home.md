@@ -25,6 +25,8 @@ Working on a change:
 - [AI-assisted code](ai-assisted-code.md) - when a pull request must disclose it.
 - [Markdown filenames](markdown-filenames.md) - lowercase documentation names and tooling exceptions.
 - [Markdown documentation and Obsidian vaults](markdown-vault.md) - vault rules and links.
+- [Architecture boundaries and reuse](architecture-boundaries.md) - mandatory module boundaries,
+  adapter contracts, and reuse-first decisions.
 - [Verification and acceptance](verification.md) - evidence for tests and performance claims.
 - [Protected files (stop list)](protected-files.md) - files other work must not edit.
 - [Language of repository content](languages.md) - everything committed is in English.
