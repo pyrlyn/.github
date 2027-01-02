@@ -23,3 +23,13 @@ The 2026-10-19 audit rewrote `README.md` to say that `CONTRIBUTING.md` and the p
 `docs/i18n.md:8-9` still says pyrlyn/cox#71 is open (it merged); `docs/ci-and-infra.md:28-29` lists 6 composite actions where `pyrlyn/ci` has 9 (notify-release-failure, setup-xcode, warnings-to-issues missing); `docs/installers.md:11-14` has the "No newer version available" bullet as a sibling of the Yes/No answers instead of under the Update path; `docs/languages.md` demands English-only while `profile/README.md` is Russian with no carved-out exception. Done means: all four fixed (translate the profile or add the exception).
 
 The 2026-10-19 audit fixed the coding agent#71 status, the composite-action list (now with a link to the full set) and the installer prompt nesting. `profile/README.md` is already English.
+
+### T7. Settle the pyrlyn/ci pinning rule
+
+`docs/ci-and-infra.md` and pyrlyn/ci's README said to reference pyrlyn/ci by full commit SHA, while
+pyrlyn/ci's `no-pinned-ci.yml` failed any pull request that did so. Done means: this doc, the
+README of pyrlyn/ci and the check agree on one rule.
+
+On 2026-12-31 `no-pinned-ci.yml` and `pin-sync.yml` no longer exist in pyrlyn/ci, its README asks
+for a commit SHA, and the projects pin by SHA. The rule is the SHA pin. The outdated sentence about
+who moves the pins is part of T2.

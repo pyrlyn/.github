@@ -2,4 +2,6 @@
 
 Approved work that is not yet in `plan.md`.
 
-Nothing is queued here. Open work is already in `plan.md`: point shared-CI links at `pyrlyn/ci`, correct stale workflow names in the release docs, fix the README claim about what GitHub applies from this repo, the small doc-fixes batch, and the secrets tradeoff of pushing branches into the org repo.
+Nothing is queued here. Open work is already in `plan.md`: the outdated CI and release pages (T2),
+the secrets tradeoff of organization branches (T5), the Renovate preset (T8) and an
+organization-wide security policy (T9).

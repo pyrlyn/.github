@@ -86,11 +86,11 @@ framework. Changes go through a pull request like in any other pyrlyn repository
 The rule pages and the configuration above are in use. Open work is tracked in
 [plan.md](../plan.md):
 
-- T2: some statements about other repositories' release workflows in
-  [Releases](releases.md) and [Pull requests](pull-requests.md) are known to be stale.
+- T2: [CI and pyrlyn/ci](ci-and-infra.md), [Releases](releases.md) and
+  [Pull requests](pull-requests.md) still describe workflows that no longer exist.
 - T5: [Pull requests](pull-requests.md) does not yet state the secrets tradeoff of pushing
   branches to the organization repository instead of a fork.
-- T7: the pinning rule in [CI and pyrlyn/ci](ci-and-infra.md#pinning) is recorded as
-  contradicting a check in pyrlyn/ci and waits for the owner's decision.
-- T8: the Renovate preset does not pin action digests and leaves out some managers.
+- T8: the Renovate preset does not pin action digests and leaves out Python projects.
 - T9: there is no organization-wide `SECURITY.md`.
+
+This list was last checked against the repositories on 2026-12-31.
