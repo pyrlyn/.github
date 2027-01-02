@@ -1,4 +1,4 @@
-# pyrlyn
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-dark.svg"><img src="../assets/logo.svg" width="32" height="32" align="absmiddle" alt=""></picture> pyrlyn</h1>
 
 pyrlyn builds command-line tools for developers: installing CLI programs from GitHub releases, running
 language models locally, and utilities for AI coding agents.
